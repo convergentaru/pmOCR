@@ -1,3 +1,19 @@
+## Fork notes (convergentaru)
+
+This is a maintained fork of [deajan/pmOCR](https://github.com/deajan/pmOCR):
+
+- `default.conf`: `TESSERACT_OPTIONAL_ARGS` is empty — `--oem 0` fails with Ubuntu/Debian
+  LSTM-only traineddata on Tesseract 5.
+- `pmocr.sh`: fixed input renaming overwriting the OCR result when `FILENAME_ADDITION` is empty.
+- `conf/pmocr.rus.conf`: ready config for Russian + English (`-l rus+eng`), ImageMagick
+  preprocessor, polling mode (no inotifywait), folders under `~/OCR`.
+
+Usage:
+
+```
+./pmocr.sh --config=./conf/pmocr.rus.conf --batch --target=pdf /path/to/scans
+```
+
 ## pmOCR (poor man's OCR tool)
 
 [![Build Status](https://travis-ci.org/deajan/pmOCR.svg?branch=master)](https://travis-ci.org/deajan/pmOCR) [![License](https://img.shields.io/badge/License-BSD%203--Clause-blue.svg)](https://opensource.org/licenses/BSD-3-Clause) [![GitHub Release](https://img.shields.io/github/release/deajan/pmOCR.svg?label=Latest)](https://github.com/deajan/pmOCR/releases/latest)

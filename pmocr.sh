@@ -2087,8 +2087,15 @@ function OCR {
 
 			if [ -f "$inputFileName" ]; then
 				renamedFileName="${inputFileName%.*}$FILENAME_SUFFIX.${inputFileName##*.}"
+				# Do not overwrite the OCR result when input rename target collides with it
+				# (happens when FILENAME_ADDITION is empty: input.pdf -> input_OCR.pdf == output)
+				if [ -e "$renamedFileName" ]; then
+					renamedFileName="${inputFileName%.*}$FILENAME_SUFFIX.$(date '+%Y%m%d-%H%M%S').${inputFileName##*.}"
+				fi
 				Logger "Renaming file [$inputFileName] to [$renamedFileName]." "DEBUG"
-				mv "$inputFileName" "$renamedFileName"
+				if [ "$inputFileName" != "$renamedFileName" ]; then
+					mv "$inputFileName" "$renamedFileName"
+				fi
 				if [ $? != 0 ]; then
 					Logger "Cannot move [$inputFileName] to [$renamedFileName]." "WARN"
 					alert=true
